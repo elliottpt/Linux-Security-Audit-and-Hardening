@@ -1,35 +1,74 @@
-### System Identification
+# Linux Security Audit and Hardening
 
-Established the operating system, kernel version and processor architecture using cat /etc/os-release, uname -r and uname -m.
+## Project Log — 17 December 2026
 
-The system runs Linux Mint 22.2 (Zara) on a 64-bit x86 architecture, using kernel 7.0.0-38-generic.
+### 1. System Identification
 
-This establishes the initial system baseline.
+Established the initial system baseline using `cat /etc/os-release`, `uname -r` and `uname -m`.
 
+- Operating system: Linux Mint 22.2 (Zara)
+- Kernel: 7.0.0-38-generic
+- Architecture: x86_64
 
-### Network Port Investigation
+### 2. Network Port Investigation
 
-Used ss -lntu and sudo ss -lntup to identify listening sockets and their associated processes.
+Used `ss -lntu` and `sudo ss -lntup` to identify listening sockets and associated processes.
 
-Identified services relating to DNS resolution, printing, network discovery, Steam and Firefox.
+Identified services relating to DNS, printing, network discovery, Steam and Firefox. Investigated the differences between loopback and network-facing sockets.
 
-Examined the differences between loopback and network-facing sockets. No confirmed vulnerabilities were identified during this initial inspection.
+### 3. Firewall Assessment
 
+Examined UFW, nftables and legacy IPv4/IPv6 firewall configurations.
 
-### Firewall Assessment
+Identified a lack of restrictive host-level firewall rules as a potential security weakness requiring remediation.
 
-Used `sudo ufw status verbose` to examine the current firewall configuration.
+### 4. Baseline Security Audit
 
-UFW was found to be inactive. This has been recorded as a potential security weakness requiring further investigation.
+Installed Lynis 3.0.9 and conducted an automated security assessment using `sudo lynis audit system`.
 
-No configuration changes were made during the baseline assessment.
+| Metric | Result |
+|---|---:|
+| Hardening index | 58/100 |
+| Tests performed | 257 |
+| Warnings | 3 |
+| Suggestions | 51 |
 
-    #Firewall Assessment
-    
-    Investigated UFW, nftables and legacy IPv4/IPv6 firewall configurations.
-    
-    UFW was inactive, nftables returned no rules, and the legacy filtering policies defaulted to ACCEPT.
-    
-    Identified a lack of restrictive host-level firewall rules as a potential security weakness.
-    
-    Remediation will be addressed during the system hardening stage.
+The primary findings concerned vulnerable packages, a pending reboot and inactive firewall rules.
+
+### 5. Vulnerable Package Investigation
+
+Investigated Lynis finding PKGS-7392 and identified three GStreamer packages requiring security updates.
+
+- Installed version: 1.24.2-1ubuntu0.2
+- Available version: 1.24.2-1ubuntu0.3
+
+### 6. Security Patch Remediation
+
+Simulated the proposed changes using `sudo apt-get -s upgrade` before installing the updates using `sudo apt-get upgrade`.
+
+Successfully updated all three packages. Verified that no outstanding updates remained using `apt list --upgradable`.
+
+### 7. System Restart and Verification
+
+Investigated Lynis finding KRNL-5830 and identified D-Bus as the package requesting a restart.
+
+Rebooted the system and verified that the running kernel changed to 7.0.0-44-generic and that the reboot requirement had been cleared.
+
+## Current Progress
+
+- [x] System identification
+- [x] Network port investigation
+- [x] Firewall assessment
+- [x] Baseline security audit
+- [x] Security patch remediation
+- [x] System restart
+- [ ] Firewall hardening
+- [ ] Further security improvements
+- [ ] Final security audit
+- [ ] Evaluation and reflection
+
+## AI Usage and Transparency
+
+AI is being used as a supplementary learning tool for technical guidance, research, troubleshooting and documentation.
+
+My objective is to develop independent cybersecurity competence while learning to use AI responsibly and effectively, rather than becoming dependent on it. Implementation and practical testing are undertaken by myself.
