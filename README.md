@@ -1,14 +1,55 @@
-# Linux-Security-Audit-and-Hardening
-A hands-on cybersecurity learning project focused on auditing, identifying security weaknesses and hardening a Linux Mint system. This repository documents my methodology, findings, remediation, and personal learning as I develop practical cybersecurity skills.
+# Linux Security Audit & Hardening
 
-## AI Usage and Learning Philosophy
+## Project Overview
 
-For transparency, artificial intelligence (AI) is being used throughout this project as a supplementary learning tool for technical guidance, research, troubleshooting and reviewing my understanding.
+A practical cybersecurity learning project focused on assessing, investigating and hardening a Linux Mint desktop environment.
 
-One of my objectives is to learn how to use AI effectively within cybersecurity without becoming dependent on it. I believe developing independent technical competence is equally as important as learning to work with modern AI-assisted tools.
+The objective is to develop hands-on cybersecurity competence through structured security auditing, risk assessment, remediation and verification.
 
-My intention is to understand, implement, test and verify the work myself, rather than simply reproduce AI-generated solutions without understanding them.
+## Results
 
-As with my future cybersecurity projects, I will remain transparent about my use of AI and take responsibility for the accuracy and outcomes of my work.
+| Metric | Before | After |
+|---|---:|---:|
+| Lynis hardening index | 58 | 61 |
+| Summary warnings | 3 | 0 |
+| Outstanding package updates | 3 | 0 |
+| Firewall | Inactive | Active |
+| Security tests performed | 257 | 257 |
 
-Ultimately, my goal is to develop both practical cybersecurity skills and the ability to use AI responsibly and effectively within a professional environment.
+## Tools and Technologies
+
+- Linux Mint
+- Lynis
+- UFW, nftables and iptables
+- APT and dpkg
+- systemd and journalctl
+- Bash
+
+## Practical Skills Developed
+
+- Linux system administration
+- Security auditing and hardening
+- Network port and process investigation
+- Firewall configuration
+- Vulnerability and patch management
+- Administrative privilege assessment
+- Package integrity verification
+- System log analysis
+
+## Project Outcome
+
+All three original Lynis summary warnings were resolved. Additional security recommendations were investigated and evaluated according to their suitability for a personal desktop environment.
+
+Some changes were deliberately deferred to maintain system stability. This assessment is not a guarantee of complete system security.
+
+## AI Usage and Transparency
+
+AI was used as a supplementary learning tool for technical guidance, research, troubleshooting and documentation.
+
+My goal is to develop independent cybersecurity competence while learning to use AI responsibly and effectively, rather than becoming dependent on it.
+
+All practical commands, configuration changes and testing were performed by myself.
+
+## Future Development
+
+I intend to build upon this project through additional cybersecurity exercises, including network traffic analysis, digital forensics and file integrity monitoring.
