@@ -1,0 +1,35 @@
+### System Identification
+
+Established the operating system, kernel version and processor architecture using cat /etc/os-release, uname -r and uname -m.
+
+The system runs Linux Mint 22.2 (Zara) on a 64-bit x86 architecture, using kernel 7.0.0-38-generic.
+
+This establishes the initial system baseline.
+
+
+### Network Port Investigation
+
+Used ss -lntu and sudo ss -lntup to identify listening sockets and their associated processes.
+
+Identified services relating to DNS resolution, printing, network discovery, Steam and Firefox.
+
+Examined the differences between loopback and network-facing sockets. No confirmed vulnerabilities were identified during this initial inspection.
+
+
+### Firewall Assessment
+
+Used `sudo ufw status verbose` to examine the current firewall configuration.
+
+UFW was found to be inactive. This has been recorded as a potential security weakness requiring further investigation.
+
+No configuration changes were made during the baseline assessment.
+
+    #Firewall Assessment
+    
+    Investigated UFW, nftables and legacy IPv4/IPv6 firewall configurations.
+    
+    UFW was inactive, nftables returned no rules, and the legacy filtering policies defaulted to ACCEPT.
+    
+    Identified a lack of restrictive host-level firewall rules as a potential security weakness.
+    
+    Remediation will be addressed during the system hardening stage.
