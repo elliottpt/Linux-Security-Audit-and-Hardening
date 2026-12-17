@@ -72,3 +72,57 @@ Rebooted the system and verified that the running kernel changed to 7.0.0-44-gen
 AI is being used as a supplementary learning tool for technical guidance, research, troubleshooting and documentation.
 
 My objective is to develop independent cybersecurity competence while learning to use AI responsibly and effectively, rather than becoming dependent on it. Implementation and practical testing are undertaken by myself.
+
+
+**Functional testing:** Verified that normal web browsing and Steam functionality remained operational following firewall activation. No issues were observed during initial testing.
+
+### Follow-up Security Audit
+
+Conducted a second Lynis audit following security patching, system restart and firewall activation.
+
+The hardening index improved from 58 to 61, with all three original summary warnings resolved. The number of tests remained consistent at 257.
+
+Further hardening suggestions remain subject to investigation and suitability for a personal desktop environment.
+
+### Administrative File Permissions
+
+Investigated a Lynis permission warning relating to `/etc/sudoers.d`.
+
+Verified ownership and permissions using `stat` and `ls -l`, and validated configuration syntax using `sudo visudo -c`.
+
+No unauthorised write permissions or syntax errors were identified. Existing permissions were retained.
+### Administrator Account Assessment
+
+Reviewed sudo group membership, UID 0 accounts, root password status and administrative privileges.
+
+Confirmed that root was the only local UID 0 account and that its password was locked.
+
+Investigated four passwordless sudo commands and established their association with the Linux Mint driver and update management packages.
+
+Package integrity verification using `dpkg -V` returned no discrepancies. Existing administrative settings were retained.
+
+### Automated Security Maintenance
+
+Reviewed scheduled maintenance tasks using `systemctl list-timers`.
+
+Examined Linux Mint Update Manager service logs using `journalctl` and cross-referenced the results against APT transaction history.
+
+Confirmed successful automated update activity and retained the existing maintenance configuration.
+
+### Storage Encryption Assessment
+
+Examined storage devices and filesystem configurations using `lsblk` and `findmnt`.
+
+No visible block-level encryption or separately encrypted home filesystem was identified.
+
+Recorded this as a potential data-at-rest security risk in the event of physical theft. Encryption remediation was deferred because of the risks associated with modifying an existing system.
+
+## Conclusion
+
+The project successfully identified and remediated all three original Lynis summary warnings, improving the hardening index from 58 to 61.
+
+Additional investigations covered administrative privileges, file integrity, automated maintenance, storage encryption and Secure Boot.
+
+Some recommendations were deliberately deferred to maintain system stability and avoid unnecessary disruption to an everyday personal computer.
+
+The assessment does not guarantee complete system security. It demonstrates a structured approach to identifying, evaluating, remediating and verifying security findings.
